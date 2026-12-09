@@ -35,9 +35,9 @@
         $release = `release: '$release',`;
       }
 
-      // Parse out the DSN short string from DSN like:
-      // 'https://44d5544d7c45466ba1928b9196faf67e@o1005580.ingest.sentry.io/5983516'
-      // (this one was for keyman.com)
+      // Parse out the DSN short string from DSN full string, for example:
+      // 'https://aabbccddeeffaabbccddeeff01234567@o1234567.ingest.sentry.io/1234567'
+      // --> 'aabbccddeeffaabbccddeeff01234567'
       if(!preg_match('/\/\/(.+)@/', $dsn, $matches)) {
         // invalid sentry DSN, so just don't load Sentry on client
         return '';
