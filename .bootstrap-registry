@@ -20,5 +20,6 @@ KeymanHosts.php
 KeymanSentry.php
 KeymanVersion.php
 MarkdownHost.php
+SiteEnvironment.php
 tests.inc.sh
 tests.container.sh
