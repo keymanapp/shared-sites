@@ -36,10 +36,15 @@
 
   // Initialize with environment variables - (K8s deployment uses environment variables)
 
-  SiteEnvironment::$SENTRY_DSN_API_KEYMAN_COM = $_ENV['SENTRY_DSN_API_KEYMAN_COM'] ?? '';
-  SiteEnvironment::$SENTRY_DSN_HELP_KEYMAN_COM = $_ENV['SENTRY_DSN_HELP_KEYMAN_COM'] ?? '';
-  SiteEnvironment::$SENTRY_DSN_KEYMAN_COM = $_ENV['SENTRY_DSN_KEYMAN_COM'] ?? '';
-  SiteEnvironment::$SENTRY_DSN_KEYMANWEB_COM = $_ENV['SENTRY_DSN_KEYMANWEB_COM'] ?? '';
+  function _getenv_siteenv($env) {
+    $v = getenv($env);
+    return $v === false ? '' : $v;
+  }
+
+  SiteEnvironment::$SENTRY_DSN_API_KEYMAN_COM = _getenv_siteenv('SENTRY_DSN_API_KEYMAN_COM');
+  SiteEnvironment::$SENTRY_DSN_HELP_KEYMAN_COM = _getenv_siteenv('SENTRY_DSN_HELP_KEYMAN_COM');
+  SiteEnvironment::$SENTRY_DSN_KEYMAN_COM = _getenv_siteenv('SENTRY_DSN_KEYMAN_COM');
+  SiteEnvironment::$SENTRY_DSN_KEYMANWEB_COM = _getenv_siteenv('SENTRY_DSN_KEYMANWEB_COM');
 
   //
   // Optionally, for development, you can override environment variables in
