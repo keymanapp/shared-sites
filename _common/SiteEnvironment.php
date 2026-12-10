@@ -4,7 +4,8 @@
    *
    * Created by mcdurdin on 2026-12-09
    *
-   * Define local environment variables; see documentation for each variable below
+   * Define local environment variables; see documentation for each variable below. A Sentry DSN
+   * looks like https://aabbccddeeffaabbccddeeff01234567@o1234567.ingest.sentry.io/1234567
    */
 
   namespace Keyman\Site\Common;
